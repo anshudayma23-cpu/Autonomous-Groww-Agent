@@ -1,0 +1,42 @@
+{
+  "name": "groww-playstore-agent",
+  "version": "1.0.0",
+  "description": "AI Agent for Groww Play Store reviews using MCP",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "build": "tsc",
+    "dev": "ts-node src/phase7/index.ts",
+    "test": "jest",
+    "phase1": "ts-node src/phase1/run.ts",
+    "phase2": "ts-node src/phase2/run.ts",
+    "phase3": "ts-node src/phase3/run.ts",
+    "phase4": "ts-node src/phase4/run.ts",
+    "phase5": "ts-node src/phase5/index.ts run",
+    "phase6": "ts-node src/phase6/index.ts run",
+    "start:agent": "ts-node src/phase7/index.ts run",
+    "dashboard": "ts-node src/server.ts"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@types/express": "^5.0.6",
+    "axios": "^1.0.0",
+    "dotenv": "^16.0.0",
+    "express": "^5.2.1",
+    "fastmcp": "^4.0.0",
+    "google-play-scraper": "^9.0.0",
+    "googleapis": "^171.4.0",
+    "groq-sdk": "^1.1.2",
+    "ml-kmeans": "^7.0.0",
+    "winston": "^3.0.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.0.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.0.0",
+    "ts-node": "^10.0.0",
+    "typescript": "^5.0.0"
+  }
+}

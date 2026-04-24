@@ -1,0 +1,12 @@
+node_modules
+dist
+logs
+data
+.env
+.git
+.github
+*.log
+npm-debug.log*
+README.md
+docs
+run_agent.bat
