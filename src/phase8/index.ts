@@ -67,37 +67,12 @@ export async function generateDashboard(week: string, reviews: Review[], summari
     .replace('{{QUOTE_CARDS}}', quoteCards)
     .replace('{{SVG_PATH}}', svgPath);
 
-  // 6. Add "Refresh" and "Export" functionality script
+  // 6. Add "Export" functionality script
   const dashboardScript = `
     <script>
-        async function refreshData() {
-            const btn = document.getElementById('refresh-btn');
-            const originalText = btn.innerText;
-            btn.innerText = 'Analyzing...';
-            btn.classList.add('opacity-50', 'cursor-not-allowed');
-            btn.disabled = true;
-            try {
-                const res = await fetch('/api/refresh', { method: 'POST' });
-                if (res.ok) {
-                    alert('Insights Refreshed! Updating dashboard...');
-                    window.location.reload();
-                } else {
-                    alert('Rate limit hit. Using fallback data...');
-                    window.location.reload();
-                }
-            } catch (e) {
-                alert('Connection lost. Please restart backend.');
-            } finally {
-                btn.innerText = originalText;
-                btn.classList.remove('opacity-50', 'cursor-not-allowed');
-                btn.disabled = false;
-            }
-        }
-
         function exportPDF() {
             // Hides the header and buttons for a clean PDF print
             const header = document.querySelector('header');
-            const refreshBtn = document.getElementById('refresh-btn');
             const exportBtn = document.getElementById('export-btn');
             
             header.style.display = 'none';
@@ -105,12 +80,11 @@ export async function generateDashboard(week: string, reviews: Review[], summari
             header.style.display = 'flex';
         }
 
-        document.getElementById('refresh-btn').onclick = refreshData;
         document.getElementById('export-btn').onclick = exportPDF;
     </script>
     <style>
         @media print {
-            header, #refresh-btn, #export-btn { display: none !important; }
+            header, #export-btn { display: none !important; }
             body { background: white !important; color: black !important; }
             .glass-card { border: 1px solid #eee !important; box-shadow: none !important; color: black !important; background: white !important;}
             h2, h3, h4, p { color: black !important; }
