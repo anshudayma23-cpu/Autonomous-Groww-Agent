@@ -16,6 +16,9 @@ const ConfigSchema = z.object({
   GROQ_API_KEY_3: z.string().optional(),
   GROWW_DOC_ID: z.string().optional(),
   GMAIL_RECIPIENT: z.string().email().optional(),
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
+  GOOGLE_REFRESH_TOKEN: z.string().optional(),
 });
 
 const parsedConfig = ConfigSchema.safeParse(process.env);

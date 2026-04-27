@@ -10,9 +10,16 @@ import path from "path";
 export async function sendSummaryEmail(html: string, text: string, week: string) {
   logger.info(`Orchestrating Gmail MCP call for Week ${week}`);
 
+  const isCompiled = __filename.endsWith('.js');
+  const serverPath = isCompiled 
+    ? path.join(__dirname, 'server.js')
+    : path.join(__dirname, 'server.ts');
+
   const transport = new StdioClientTransport({
-    command: "npx",
-    args: ["-y", "ts-node", "--transpile-only", path.join(__dirname, "server.ts")],
+    command: isCompiled ? "node" : "npx",
+    args: isCompiled 
+      ? [serverPath] 
+      : ["-y", "ts-node", "--transpile-only", serverPath],
   });
 
   const client = new Client(

@@ -11,7 +11,10 @@ import { logger } from '../phase0';
 export async function generateDashboard(week: string, reviews: Review[], summaries: Summary[]) {
   logger.info(`--- Phase 8: Generating Live Dashboard for week ${week} ---`);
 
-  const templatePath = path.join(__dirname, 'template.html');
+  let templatePath = path.join(__dirname, 'template.html');
+  if (!fs.existsSync(templatePath)) {
+    templatePath = path.join(process.cwd(), 'src', 'phase8', 'template.html');
+  }
   const dashboardDir = path.join(process.cwd(), 'dashboard');
   const outputPath = path.join(dashboardDir, 'index.html');
 
